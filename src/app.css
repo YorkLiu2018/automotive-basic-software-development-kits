@@ -1,0 +1,1368 @@
+@import 'tailwindcss';
+@import '@training-framework/core/styles/base';
+@import '@training-framework/core/styles/markdown';
+@import '@fontsource-variable/overpass/wght.css';
+@import '@fontsource-variable/overpass-mono/wght.css';
+
+@source '../node_modules/@training-framework/core/dist';
+@source '../src/**/*.{svelte,ts}';
+
+@plugin 'daisyui' {
+	themes: false;
+	logs: false;
+}
+
+/* ------------------------------------------------------------------
+   主题：以“试验台”为母题。dark 为默认，light 为冷调描图纸，
+   nord / dracula 保留各自色相，但沿用同一套信号语义。
+   ------------------------------------------------------------------ */
+@plugin 'daisyui/theme' {
+	name: 'dark';
+	default: true;
+	prefersdark: true;
+	color-scheme: dark;
+	--color-base-100: #0d1117;
+	--color-base-200: #111925;
+	--color-base-300: #1a2533;
+	--color-base-content: #e6edf3;
+	--color-primary: #f0a63c;
+	--color-primary-content: #1b1204;
+	--color-secondary: #46c5b6;
+	--color-secondary-content: #04211e;
+	--color-accent: #7fa7d9;
+	--color-accent-content: #07131f;
+	--color-neutral: #1c2735;
+	--color-neutral-content: #dbe6f2;
+	--color-info: #5aa9e6;
+	--color-info-content: #05131f;
+	--color-success: #57c98b;
+	--color-success-content: #04180d;
+	--color-warning: #e8b04c;
+	--color-warning-content: #1c1203;
+	--color-error: #e05c6a;
+	--color-error-content: #1e0508;
+	--radius-selector: 0.375rem;
+	--radius-field: 0.25rem;
+	--radius-box: 0.5rem;
+	--size-selector: 0.25rem;
+	--size-field: 0.25rem;
+	--border: 1px;
+	--depth: 0;
+	--noise: 0;
+}
+
+@plugin 'daisyui/theme' {
+	name: 'light';
+	default: false;
+	prefersdark: false;
+	color-scheme: light;
+	--color-base-100: #f3f6f8;
+	--color-base-200: #e8eef3;
+	--color-base-300: #d7e1e8;
+	--color-base-content: #101a24;
+	--color-primary: #a35f00;
+	--color-primary-content: #fff9ef;
+	--color-secondary: #087a70;
+	--color-secondary-content: #ecfffc;
+	--color-accent: #2a5f96;
+	--color-accent-content: #eef7ff;
+	--color-neutral: #1a2633;
+	--color-neutral-content: #f2f7fc;
+	--color-info: #1c6fa8;
+	--color-info-content: #f2f9ff;
+	--color-success: #177245;
+	--color-success-content: #f1fff7;
+	--color-warning: #8a5a00;
+	--color-warning-content: #fff9ec;
+	--color-error: #b3261e;
+	--color-error-content: #fff4f2;
+	--radius-selector: 0.375rem;
+	--radius-field: 0.25rem;
+	--radius-box: 0.5rem;
+	--size-selector: 0.25rem;
+	--size-field: 0.25rem;
+	--border: 1px;
+	--depth: 0;
+	--noise: 0;
+}
+
+@plugin 'daisyui/theme' {
+	name: 'nord';
+	default: false;
+	prefersdark: true;
+	color-scheme: dark;
+	--color-base-100: #2e3440;
+	--color-base-200: #292f3a;
+	--color-base-300: #3b4252;
+	--color-base-content: #eceff4;
+	--color-primary: #88c0d0;
+	--color-primary-content: #142026;
+	--color-secondary: #a3be8c;
+	--color-secondary-content: #0f1a0c;
+	--color-accent: #ebcb8b;
+	--color-accent-content: #241c08;
+	--color-neutral: #3b4252;
+	--color-neutral-content: #e5e9f0;
+	--color-info: #81a1c1;
+	--color-info-content: #0b1420;
+	--color-success: #a3be8c;
+	--color-success-content: #0f1a0c;
+	--color-warning: #ebcb8b;
+	--color-warning-content: #241c08;
+	--color-error: #bf616a;
+	--color-error-content: #1e080a;
+	--radius-selector: 0.375rem;
+	--radius-field: 0.25rem;
+	--radius-box: 0.5rem;
+	--size-selector: 0.25rem;
+	--size-field: 0.25rem;
+	--border: 1px;
+	--depth: 0;
+	--noise: 0;
+}
+
+@plugin 'daisyui/theme' {
+	name: 'dracula';
+	default: false;
+	prefersdark: true;
+	color-scheme: dark;
+	--color-base-100: #282a36;
+	--color-base-200: #21222c;
+	--color-base-300: #44475a;
+	--color-base-content: #f8f8f2;
+	--color-primary: #bd93f9;
+	--color-primary-content: #160b24;
+	--color-secondary: #8be9fd;
+	--color-secondary-content: #062026;
+	--color-accent: #ffb86c;
+	--color-accent-content: #241305;
+	--color-neutral: #44475a;
+	--color-neutral-content: #f8f8f2;
+	--color-info: #8be9fd;
+	--color-info-content: #062026;
+	--color-success: #50fa7b;
+	--color-success-content: #05200d;
+	--color-warning: #ffb86c;
+	--color-warning-content: #241305;
+	--color-error: #ff5555;
+	--color-error-content: #220505;
+	--radius-selector: 0.375rem;
+	--radius-field: 0.25rem;
+	--radius-box: 0.5rem;
+	--size-selector: 0.25rem;
+	--size-field: 0.25rem;
+	--border: 1px;
+	--depth: 0;
+	--noise: 0;
+}
+
+/* ------------------------------------------------------------------
+   基础 token
+   ------------------------------------------------------------------ */
+:root {
+	--font-ui:
+		'Overpass Variable', 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei UI',
+		'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+	--font-mono:
+		'Overpass Mono Variable', 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas,
+		monospace;
+	--font-seal: 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'SimSun', serif;
+
+	--tf-sidebar-width: 19.5rem;
+	--tf-content-max-width: 54rem;
+	--tf-toc-width: 13rem;
+
+	--signal: var(--color-primary);
+	--trace: var(--color-secondary);
+	--seal: #b5342a;
+	--seal-ink: #fff4ec;
+
+	--hairline: color-mix(in oklab, var(--color-base-content) 13%, transparent);
+	--hairline-strong: color-mix(in oklab, var(--color-base-content) 22%, transparent);
+	--ink-soft: color-mix(in oklab, var(--color-base-content) 66%, transparent);
+	--ink-faint: color-mix(in oklab, var(--color-base-content) 46%, transparent);
+	--panel: color-mix(in oklab, var(--color-base-200) 82%, var(--color-base-100));
+	--panel-strong: color-mix(in oklab, var(--color-base-300) 58%, var(--color-base-100));
+	--signal-wash: color-mix(in oklab, var(--signal) 11%, transparent);
+	--trace-wash: color-mix(in oklab, var(--trace) 10%, transparent);
+
+	--code-bg: #0a0f16;
+	--code-line: #1d2a39;
+	--code-ink: #dbe6f2;
+	--code-muted: #7e90a3;
+
+	--ease: cubic-bezier(0.2, 0.6, 0.25, 1);
+	--t-fast: 150ms;
+
+	--grid-pattern:
+		linear-gradient(to right, color-mix(in oklab, var(--color-base-content) 4.5%, transparent) 1px, transparent 1px),
+		linear-gradient(to bottom, color-mix(in oklab, var(--color-base-content) 4.5%, transparent) 1px, transparent 1px);
+}
+
+html {
+	font-family: var(--font-ui);
+	background: var(--color-base-100);
+	scroll-behavior: smooth;
+}
+
+body {
+	min-height: 100dvh;
+	background: var(--color-base-100);
+	color: var(--color-base-content);
+	font-size: 16px;
+	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
+}
+
+::selection {
+	background: color-mix(in oklab, var(--signal) 38%, transparent);
+	color: var(--color-base-content);
+}
+
+:focus-visible {
+	outline: 2px solid var(--signal);
+	outline-offset: 2px;
+}
+
+button,
+a,
+select,
+input,
+summary {
+	-webkit-tap-highlight-color: transparent;
+}
+
+button,
+a,
+select,
+input,
+summary,
+.btn {
+	transition:
+		background-color var(--t-fast) var(--ease),
+		border-color var(--t-fast) var(--ease),
+		color var(--t-fast) var(--ease),
+		opacity var(--t-fast) var(--ease);
+}
+
+/* 细滚动条，和仪器面板的气质一致 */
+* {
+	scrollbar-width: thin;
+	scrollbar-color: color-mix(in oklab, var(--color-base-content) 24%, transparent) transparent;
+}
+*::-webkit-scrollbar {
+	width: 8px;
+	height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+	background: color-mix(in oklab, var(--color-base-content) 22%, transparent);
+	border-radius: 4px;
+}
+*::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+/* ------------------------------------------------------------------
+   框架外壳：设备机架 + 讲义纸面
+   ------------------------------------------------------------------ */
+.tf-app {
+	background: var(--color-base-100);
+}
+
+.drawer-side > div {
+	background: var(--color-base-200);
+}
+
+.tf-sidebar {
+	background:
+		linear-gradient(
+			to bottom,
+			color-mix(in oklab, var(--color-base-200) 94%, var(--signal) 2%),
+			var(--color-base-200) 12rem
+		);
+	border-right: 1px solid var(--hairline);
+	scrollbar-gutter: stable;
+}
+
+/* 侧栏标题：铭牌 */
+.tf-sidebar > div.p-4.border-b {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: start;
+	padding: 1.35rem 1.15rem 1.1rem;
+	border-color: var(--hairline) !important;
+	background:
+		linear-gradient(160deg, color-mix(in oklab, var(--signal) 7%, transparent), transparent 62%);
+}
+
+.tf-sidebar > div.p-4.border-b::before {
+	content: '培训讲义 · TRAINING MANUAL';
+	display: block;
+	grid-column: 1 / -1;
+	margin-bottom: 0.55rem;
+	font-family: var(--font-mono);
+	font-size: 0.62rem;
+	letter-spacing: 0.08em;
+	color: var(--ink-faint);
+}
+
+.tf-sidebar h2 {
+	font-family: var(--font-ui);
+	font-size: 1.32rem;
+	font-weight: 700;
+	letter-spacing: -0.015em;
+	line-height: 1.2;
+	color: var(--color-base-content);
+}
+
+.tf-sidebar h2::after {
+	content: '';
+	display: block;
+	width: 2.4rem;
+	height: 2px;
+	margin-top: 0.6rem;
+	background: var(--signal);
+}
+
+.tf-sidebar p {
+	font-family: var(--font-mono);
+	font-size: 0.66rem !important;
+	line-height: 1.6;
+	letter-spacing: 0.01em;
+	color: var(--ink-faint) !important;
+}
+
+/* 进度：负载表 */
+.tf-sidebar .progress {
+	height: 4px;
+	border-radius: 0;
+	background: var(--color-base-300);
+	overflow: hidden;
+}
+.tf-sidebar .progress::-webkit-progress-bar {
+	background: var(--color-base-300);
+}
+.tf-sidebar .progress::-webkit-progress-value {
+	background: var(--signal);
+}
+.tf-sidebar .progress::-moz-progress-bar {
+	background: var(--signal);
+}
+.tf-sidebar .flex.items-center.gap-3.px-4.py-2 span {
+	font-size: 0.64rem;
+	color: var(--ink-faint);
+	letter-spacing: 0.02em;
+}
+
+/* Part 分组：总线上的站 */
+.tf-sidebar .space-y-2 {
+	padding-top: 0.35rem;
+}
+.tf-sidebar .space-y-2 > div {
+	background: transparent !important;
+	border-top: 1px solid var(--hairline);
+}
+.tf-sidebar .space-y-2 > div:first-child {
+	border-top: none;
+}
+.tf-sidebar .space-y-2 > div > button {
+	padding: 0.85rem 1rem 0.65rem;
+	font-family: var(--font-mono);
+	font-size: 0.7rem;
+	font-weight: 500;
+	letter-spacing: 0.01em;
+	color: var(--ink-soft);
+}
+.tf-sidebar .space-y-2 > div > button:hover {
+	color: var(--color-base-content);
+}
+.tf-sidebar .space-y-2 > div > button .badge {
+	font-family: var(--font-mono);
+	font-size: 0.6rem;
+	border: 1px solid var(--hairline);
+	background: transparent;
+	color: var(--ink-faint);
+	border-radius: 2px;
+}
+.tf-sidebar .space-y-2 > div > ul {
+	position: relative;
+	padding: 0 0.45rem 0.7rem;
+}
+.tf-sidebar .space-y-2 > div > ul::before {
+	content: '';
+	position: absolute;
+	left: 1.13rem;
+	top: 0.2rem;
+	bottom: 1.1rem;
+	width: 1px;
+	background: var(--hairline);
+}
+
+/* 模块行：总线节点 */
+.tf-sidebar li {
+	border-radius: 4px;
+}
+.tf-sidebar li > div > button {
+	padding: 0.38rem 0.5rem;
+	border-radius: 4px;
+}
+.tf-sidebar li:hover > div > button {
+	background: color-mix(in oklab, var(--color-base-content) 5%, transparent);
+}
+.tf-sidebar li.bg-primary\/10 {
+	background: var(--signal-wash) !important;
+	box-shadow: inset 2px 0 0 var(--signal);
+}
+.tf-sidebar li.bg-primary\/10 > div > button span {
+	color: var(--color-base-content) !important;
+	font-weight: 600;
+}
+.tf-sidebar li .checkbox {
+	width: 0.72rem;
+	height: 0.72rem;
+	border-radius: 2px;
+	border: 1px solid var(--hairline-strong);
+	background: var(--color-base-100);
+}
+.tf-sidebar li .checkbox.checkbox-success:checked {
+	background: var(--signal);
+	border-color: var(--signal);
+	color: var(--color-primary-content);
+}
+.tf-sidebar li .badge-success {
+	background: transparent;
+	border: 1px solid color-mix(in oklab, var(--success) 55%, transparent);
+	color: var(--success);
+	font-family: var(--font-mono);
+	font-size: 0.55rem;
+	border-radius: 2px;
+}
+/* 章节列表由正文右侧的目录承担；侧栏模块行回归“点击即导航”。 */
+.tf-sidebar li > ul {
+	display: none !important;
+}
+.tf-sidebar li > ul {
+	margin-left: 1.15rem !important;
+	border-left-color: var(--hairline) !important;
+}
+.tf-sidebar li > ul button {
+	font-size: 0.68rem !important;
+	color: var(--ink-faint);
+	border-radius: 3px;
+}
+.tf-sidebar li > ul button:hover {
+	color: var(--signal);
+	background: var(--signal-wash);
+}
+
+/* 主题选择器 */
+.tf-sidebar > div:last-child {
+	border-color: var(--hairline) !important;
+	padding: 0.85rem 0.9rem 1rem;
+}
+.tf-sidebar > div:last-child::before {
+	content: '编制 · 刘昌元';
+	display: block;
+	margin-bottom: 0.55rem;
+	font-family: var(--font-mono);
+	font-size: 0.62rem;
+	letter-spacing: 0.02em;
+	color: var(--ink-faint);
+}
+.tf-theme-switcher {
+	position: relative;
+}
+.tf-theme-switcher::before {
+	content: '界面主题';
+	display: block;
+	margin-bottom: 0.35rem;
+	font-family: var(--font-mono);
+	font-size: 0.6rem;
+	color: var(--ink-faint);
+}
+.tf-theme-switcher select {
+	width: 100%;
+	height: 2rem;
+	min-height: 2rem;
+	border-radius: 3px;
+	border-color: var(--hairline);
+	background: var(--color-base-100);
+	font-family: var(--font-mono);
+	font-size: 0.68rem;
+	color: var(--ink-soft);
+}
+
+/* 移动端导航条 */
+.navbar.bg-base-100 {
+	background: color-mix(in oklab, var(--color-base-100) 92%, transparent);
+	backdrop-filter: blur(10px);
+	border-color: var(--hairline) !important;
+}
+.navbar.bg-base-100 .text-sm.font-semibold {
+	font-family: var(--font-ui);
+	letter-spacing: 0.01em;
+}
+
+/* ------------------------------------------------------------------
+   内容区
+   ------------------------------------------------------------------ */
+.tf-content {
+	background:
+		radial-gradient(
+			120% 70% at 50% -10%,
+			color-mix(in oklab, var(--signal) 4%, transparent),
+			transparent 58%
+		),
+		var(--color-base-100);
+	scroll-padding-top: 5.5rem;
+}
+
+.tf-content > .navbar {
+	min-height: 3.1rem;
+	padding: 0.5rem 1.5rem;
+	background: color-mix(in oklab, var(--color-base-100) 88%, transparent) !important;
+	backdrop-filter: blur(12px);
+	border-color: var(--hairline) !important;
+}
+@media (max-width: 1023px) {
+	.tf-content > .navbar {
+		padding-inline: 1rem;
+	}
+}
+.tf-content > .navbar .breadcrumbs {
+	font-family: var(--font-mono);
+	font-size: 0.68rem;
+	color: var(--ink-faint);
+}
+.tf-content > .navbar .breadcrumbs .font-semibold {
+	font-family: var(--font-ui);
+	font-size: 0.8rem;
+	letter-spacing: 0.01em;
+	color: var(--color-base-content);
+}
+.tf-content > .navbar .btn {
+	height: 1.9rem;
+	min-height: 1.9rem;
+	padding-inline: 0.7rem;
+	border-radius: 3px;
+	font-family: var(--font-mono);
+	font-size: 0.66rem;
+	letter-spacing: 0.01em;
+}
+.tf-content > .navbar .btn-outline.btn-success {
+	border-color: var(--hairline-strong);
+	color: var(--ink-soft);
+	background: transparent;
+}
+.tf-content > .navbar .btn-outline.btn-success:hover {
+	border-color: var(--signal);
+	color: var(--signal);
+	background: var(--signal-wash);
+}
+.tf-content > .navbar .btn-success {
+	background: var(--signal);
+	border-color: var(--signal);
+	color: var(--color-primary-content);
+}
+
+.tf-content > div.max-w-\[var\(--tf-content-max-width\)\] {
+	max-width: var(--tf-content-max-width);
+	padding: 2.5rem 2rem 5rem;
+}
+@media (max-width: 767px) {
+	.tf-content > div.max-w-\[var\(--tf-content-max-width\)\] {
+		padding: 1.5rem 1.15rem 4rem;
+	}
+}
+
+/* ------------------------------------------------------------------
+   Markdown 正文
+   ------------------------------------------------------------------ */
+.tf-markdown {
+	counter-reset: section;
+	font-size: 1rem;
+	line-height: 1.85;
+	color: color-mix(in oklab, var(--color-base-content) 92%, transparent);
+}
+
+.tf-markdown > p:first-of-type {
+	font-size: 1.05rem;
+	color: var(--color-base-content);
+}
+
+/* 模块参数铭牌（由 frontmatter 生成） */
+.tf-markdown .module-spec {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.4rem 1.1rem;
+	margin: 0 0 1.8rem;
+	padding: 0.62rem 0.85rem;
+	border: 1px solid var(--hairline);
+	border-left: 2px solid var(--signal);
+	border-radius: 0 4px 4px 0;
+	background: var(--panel);
+	font-family: var(--font-mono);
+	font-size: 0.64rem;
+	line-height: 1.6;
+	color: var(--ink-faint);
+}
+.tf-markdown .module-spec-code {
+	color: var(--signal);
+	letter-spacing: 0.04em;
+}
+.tf-markdown .module-spec b {
+	font-weight: 500;
+	color: var(--ink-soft);
+}
+
+.tf-markdown h1 {
+	font-size: clamp(1.9rem, 3vw, 2.6rem);
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	line-height: 1.25;
+	margin: 0 0 1rem;
+}
+
+.tf-markdown h2 {
+	position: relative;
+	counter-increment: section;
+	font-size: 1.42rem;
+	font-weight: 700;
+	letter-spacing: -0.015em;
+	line-height: 1.4;
+	margin: 3.4rem 0 1.1rem;
+	padding: 1.15rem 0 0;
+	border-bottom: none;
+	color: var(--color-base-content);
+}
+
+.tf-markdown h2::before {
+	content: '0' counter(section);
+	position: absolute;
+	top: 0;
+	left: 0;
+	font-family: var(--font-mono);
+	font-size: 0.68rem;
+	font-weight: 500;
+	letter-spacing: 0.08em;
+	color: var(--signal);
+}
+
+.tf-markdown h2::after {
+	content: '';
+	position: absolute;
+	top: 0.42rem;
+	left: 1.6rem;
+	right: 0;
+	height: 1px;
+	background: var(--hairline);
+}
+
+.tf-markdown h3 {
+	position: relative;
+	margin: 2rem 0 0.7rem;
+	padding-left: 0.8rem;
+	font-size: 1.06rem;
+	font-weight: 650;
+	letter-spacing: -0.005em;
+	line-height: 1.5;
+}
+.tf-markdown h3::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	top: 0.35em;
+	bottom: 0.3em;
+	width: 2px;
+	background: var(--trace);
+}
+
+.tf-markdown h4 {
+	font-size: 0.95rem;
+	font-weight: 650;
+	margin-top: 1.4rem;
+}
+
+.tf-markdown p {
+	margin-bottom: 1.1rem;
+}
+
+.tf-markdown ul,
+.tf-markdown ol {
+	margin-bottom: 1.25rem;
+	padding-left: 1.35rem;
+}
+.tf-markdown ul {
+	list-style: none;
+}
+.tf-markdown ul > li {
+	position: relative;
+	padding-left: 0.9rem;
+}
+.tf-markdown ul > li::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	top: 0.78em;
+	width: 5px;
+	height: 5px;
+	background: var(--trace);
+	transform: rotate(45deg);
+}
+.tf-markdown ol > li::marker {
+	font-family: var(--font-mono);
+	font-size: 0.82em;
+	color: var(--signal);
+}
+.tf-markdown li {
+	margin-bottom: 0.35rem;
+}
+
+.tf-markdown strong {
+	font-weight: 650;
+	color: var(--color-base-content);
+}
+
+.tf-markdown em {
+	font-style: normal;
+	color: var(--signal);
+	background: linear-gradient(transparent 62%, var(--signal-wash) 62%);
+}
+
+.tf-markdown a {
+	color: var(--trace);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+	text-decoration-color: color-mix(in oklab, var(--trace) 45%, transparent);
+}
+.tf-markdown a:hover {
+	color: var(--color-base-content);
+	text-decoration-color: var(--signal);
+}
+
+.tf-markdown code {
+	padding: 0.12em 0.38em;
+	border: 1px solid var(--hairline);
+	border-radius: 3px;
+	background: var(--panel);
+	color: color-mix(in oklab, var(--color-base-content) 88%, var(--signal));
+	font-family: var(--font-mono);
+	font-size: 0.82em;
+	white-space: nowrap;
+}
+
+.tf-markdown blockquote {
+	margin: 1.5rem 0;
+	padding: 1rem 1.15rem;
+	border-left: 2px solid var(--signal);
+	border-radius: 0 4px 4px 0;
+	background: var(--panel);
+	color: var(--ink-soft);
+}
+.tf-markdown blockquote p:last-child {
+	margin-bottom: 0;
+}
+
+.tf-markdown hr {
+	margin: 2.5rem 0;
+	border-top: 1px solid var(--hairline);
+}
+
+.tf-markdown table {
+	width: 100%;
+	margin: 1.4rem 0;
+	border-collapse: collapse;
+	font-size: 0.88rem;
+	line-height: 1.6;
+}
+.tf-markdown th,
+.tf-markdown td {
+	padding: 0.55rem 0.7rem;
+	border: 1px solid var(--hairline);
+	text-align: left;
+	vertical-align: top;
+}
+.tf-markdown th {
+	background: var(--panel);
+	font-family: var(--font-mono);
+	font-size: 0.72rem;
+	font-weight: 500;
+	letter-spacing: 0.01em;
+	color: var(--ink-soft);
+	white-space: nowrap;
+}
+.tf-markdown tbody tr:nth-child(even) {
+	background: color-mix(in oklab, var(--color-base-200) 36%, transparent);
+}
+.table-scroll {
+	width: 100%;
+	overflow-x: auto;
+	margin: 1.4rem 0;
+}
+.table-scroll > table {
+	margin: 0;
+	min-width: 34rem;
+}
+
+/* 代码块：暗色仪器屏，跨主题保持一致 */
+.tf-markdown pre {
+	margin: 0;
+	border-radius: 0 0 7px 7px;
+}
+.tf-markdown pre.shiki {
+	background: var(--code-bg) !important;
+	color-scheme: dark;
+	padding: 1rem 1.15rem;
+	overflow-x: auto;
+	border: 1px solid var(--code-line);
+	border-top: none;
+	font-size: 13.5px;
+	line-height: 1.68;
+	tab-size: 4;
+}
+.tf-markdown pre.shiki code {
+	background: none;
+	border: none;
+	padding: 0;
+	font-family: var(--font-mono);
+	font-size: inherit;
+	white-space: pre;
+	color: var(--code-ink);
+}
+.tf-markdown pre:not(.shiki) {
+	margin: 1.2rem 0;
+	padding: 1rem;
+	border: 1px solid var(--code-line);
+	border-radius: 7px;
+	background: var(--code-bg);
+	color: var(--code-ink);
+}
+.tf-markdown pre:not(.shiki) code {
+	border: none;
+	padding: 0;
+	background: none;
+	color: inherit;
+	white-space: pre;
+}
+
+.code-shell {
+	position: relative;
+	margin: 1.5rem 0;
+	border: 1px solid var(--code-line);
+	border-radius: 7px;
+	background: var(--code-bg);
+	box-shadow: 0 1px 0 color-mix(in oklab, var(--color-base-content) 5%, transparent) inset;
+}
+.code-shell > pre.shiki,
+.code-shell > pre {
+	margin: 0 !important;
+	border: none !important;
+	border-radius: 0 0 6px 6px !important;
+}
+.code-head {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 0.45rem 0.65rem 0.45rem 0.9rem;
+	border-bottom: 1px solid var(--code-line);
+	background: #0d141d;
+	border-radius: 6px 6px 0 0;
+	font-family: var(--font-mono);
+	font-size: 0.64rem;
+	letter-spacing: 0.03em;
+	color: var(--code-muted);
+	user-select: none;
+}
+.code-head .code-lang {
+	color: var(--signal);
+}
+.code-head .code-title {
+	color: var(--code-muted);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.code-head .code-copy {
+	margin-left: auto;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3rem;
+	padding: 0.18rem 0.45rem;
+	border: 1px solid #263444;
+	border-radius: 3px;
+	background: transparent;
+	color: var(--code-muted);
+	font-family: var(--font-mono);
+	font-size: 0.62rem;
+	cursor: pointer;
+}
+.code-head .code-copy:hover {
+	border-color: var(--signal);
+	color: var(--signal);
+}
+.code-head .code-copy[data-copied='true'] {
+	border-color: var(--trace);
+	color: var(--trace);
+}
+
+/* Callout：仪器告示条 */
+.tf-markdown .tf-callout {
+	position: relative;
+	display: block;
+	margin: 1.5rem 0;
+	padding: 0.9rem 1rem 0.9rem 3.7rem;
+	border: 1px solid var(--hairline);
+	border-left: 2px solid var(--color-info);
+	border-radius: 4px;
+	background: color-mix(in oklab, var(--color-info) 6%, var(--color-base-100));
+}
+.tf-markdown .tf-callout-icon {
+	display: none;
+}
+.tf-markdown .tf-callout::before {
+	position: absolute;
+	left: 0.9rem;
+	top: 0.95rem;
+	font-family: var(--font-mono);
+	font-size: 0.62rem;
+	letter-spacing: 0.02em;
+	color: var(--color-info);
+	content: '说明';
+}
+.tf-markdown .tf-callout-tip {
+	border-left-color: var(--success);
+	background: color-mix(in oklab, var(--success) 6%, var(--color-base-100));
+}
+.tf-markdown .tf-callout-tip::before {
+	content: '提示';
+	color: var(--success);
+}
+.tf-markdown .tf-callout-warning {
+	border-left-color: var(--warning);
+	background: color-mix(in oklab, var(--warning) 6%, var(--color-base-100));
+}
+.tf-markdown .tf-callout-warning::before {
+	content: '注意';
+	color: var(--warning);
+}
+.tf-markdown .tf-callout-danger {
+	border-left-color: var(--error);
+	background: color-mix(in oklab, var(--error) 6%, var(--color-base-100));
+}
+.tf-markdown .tf-callout-danger::before {
+	content: '危险';
+	color: var(--error);
+}
+.tf-markdown .tf-callout-important {
+	border-left-color: var(--signal);
+	background: var(--signal-wash);
+}
+.tf-markdown .tf-callout-important::before {
+	content: '重要';
+	color: var(--signal);
+}
+.tf-markdown .tf-callout-resource {
+	border-left-color: var(--trace);
+	background: var(--trace-wash);
+}
+.tf-markdown .tf-callout-resource::before {
+	content: '资源';
+	color: var(--trace);
+}
+.tf-markdown .tf-callout-content > *:last-child {
+	margin-bottom: 0;
+}
+
+/* 图示：示波器窗口 */
+.tf-markdown figure.diagram {
+	margin: 1.8rem 0;
+	border: 1px solid var(--code-line);
+	border-radius: 7px;
+	background:
+		var(--grid-pattern) 0 0 / 22px 22px,
+		var(--code-bg);
+	background-blend-mode: normal;
+	overflow: hidden;
+}
+.tf-markdown figure.diagram::before {
+	content: 'DIAGRAM';
+	display: block;
+	padding: 0.42rem 0.8rem;
+	border-bottom: 1px solid var(--code-line);
+	font-family: var(--font-mono);
+	font-size: 0.6rem;
+	letter-spacing: 0.12em;
+	color: var(--code-muted);
+	background: #0d141d;
+}
+.tf-markdown figure.diagram .mermaid-render {
+	padding: 1.5rem 1rem;
+	overflow-x: auto;
+	text-align: center;
+}
+.tf-markdown figure.diagram svg {
+	max-width: 100%;
+	height: auto;
+	margin: 0 auto;
+}
+.tf-markdown figure.diagram figcaption {
+	padding: 0.6rem 0.9rem;
+	border-top: 1px solid var(--code-line);
+	background: #0d141d;
+	font-family: var(--font-mono);
+	font-size: 0.66rem;
+	line-height: 1.5;
+	color: var(--code-muted);
+}
+.tf-markdown figure.diagram figcaption span {
+	margin-right: 0.6rem;
+	color: var(--signal);
+}
+.tf-markdown figure.diagram[data-state='error'] .mermaid-fallback {
+	display: block;
+}
+.mermaid-fallback {
+	display: none;
+	padding: 1rem;
+	color: var(--color-error);
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	white-space: pre-wrap;
+}
+
+/* 自检问答 */
+.tf-markdown .qa {
+	margin: 0.65rem 0;
+	border: 1px solid var(--hairline);
+	border-radius: 5px;
+	background: color-mix(in oklab, var(--color-base-200) 45%, transparent);
+	overflow: hidden;
+}
+.tf-markdown .qa summary {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.65rem;
+	padding: 0.75rem 0.9rem;
+	cursor: pointer;
+	list-style: none;
+	font-size: 0.93rem;
+	font-weight: 550;
+	line-height: 1.65;
+	color: var(--color-base-content);
+}
+.tf-markdown .qa summary::-webkit-details-marker {
+	display: none;
+}
+.tf-markdown .qa summary::after {
+	content: '+';
+	margin-left: auto;
+	font-family: var(--font-mono);
+	font-size: 0.95rem;
+	font-weight: 400;
+	color: var(--ink-faint);
+}
+.tf-markdown .qa[open] summary::after {
+	content: '−';
+	color: var(--signal);
+}
+.tf-markdown .qa summary:hover {
+	background: color-mix(in oklab, var(--color-base-content) 4%, transparent);
+}
+.tf-markdown .qa .qa-mark {
+	flex: none;
+	font-family: var(--font-mono);
+	font-size: 0.64rem;
+	line-height: 1.9;
+	letter-spacing: 0.02em;
+	color: var(--signal);
+}
+.tf-markdown .qa > p,
+.tf-markdown .qa > ul,
+.tf-markdown .qa > ol,
+.tf-markdown .qa > div {
+	margin: 0 0.9rem 0.8rem;
+	padding-top: 0.8rem;
+	border-top: 1px dashed var(--hairline);
+	font-size: 0.9rem;
+	line-height: 1.8;
+	color: var(--ink-soft);
+}
+.tf-markdown .qa > *:last-child {
+	margin-bottom: 0.9rem;
+}
+
+/* 作者页脚 + 印签 */
+.author-sign {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	margin: 4rem 0 0;
+	padding-top: 1.2rem;
+	border-top: 1px solid var(--hairline);
+	font-family: var(--font-mono);
+	font-size: 0.66rem;
+	line-height: 1.7;
+	color: var(--ink-faint);
+}
+.author-sign .author-meta {
+	display: flex;
+	flex-direction: column;
+	gap: 0.15rem;
+}
+.author-sign strong {
+	font-family: var(--font-ui);
+	font-size: 0.82rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	color: var(--ink-soft);
+}
+.author-sign .seal {
+	margin-left: auto;
+}
+
+/* 印签 */
+.seal {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 3.1rem;
+	height: 3.1rem;
+	padding: 0.22rem;
+	border-radius: 3px;
+	background:
+		repeating-linear-gradient(
+			-38deg,
+			color-mix(in oklab, #000 8%, transparent) 0 1px,
+			transparent 1px 3px
+		),
+		var(--seal);
+	box-shadow:
+		inset 0 0 0 2px color-mix(in oklab, var(--seal-ink) 78%, transparent),
+		inset 0 0 0 3px var(--seal);
+	color: var(--seal-ink);
+	font-family: var(--font-seal);
+	font-size: 0.82rem;
+	font-weight: 700;
+	line-height: 1.02;
+	letter-spacing: 0.06em;
+	writing-mode: vertical-rl;
+	text-orientation: upright;
+	transform: rotate(-2.5deg);
+	user-select: none;
+	flex: none;
+}
+.seal.seal-lg {
+	width: 4.4rem;
+	height: 4.4rem;
+	font-size: 1.14rem;
+	box-shadow:
+		inset 0 0 0 3px color-mix(in oklab, var(--seal-ink) 82%, transparent),
+		inset 0 0 0 4px var(--seal);
+}
+.seal.seal-sm {
+	width: 2.4rem;
+	height: 2.4rem;
+	font-size: 0.64rem;
+	box-shadow:
+		inset 0 0 0 1.5px color-mix(in oklab, var(--seal-ink) 78%, transparent),
+		inset 0 0 0 2.5px var(--seal);
+}
+
+/* 前后模块导航 */
+.tf-content-nav {
+	border-color: var(--hairline) !important;
+	padding-inline: 0 !important;
+}
+.tf-content-nav .btn {
+	border-radius: 3px;
+	border-color: var(--hairline);
+	background: transparent;
+	font-family: var(--font-mono);
+	font-size: 0.68rem;
+	color: var(--ink-soft);
+}
+.tf-content-nav .btn:hover {
+	border-color: var(--signal);
+	color: var(--signal);
+	background: var(--signal-wash);
+}
+
+/* 资源链接 */
+.tf-links {
+	display: grid;
+	gap: 0.6rem;
+	margin: 1.2rem 0;
+}
+.tf-link-card {
+	display: flex;
+	align-items: center;
+	gap: 0.7rem;
+	padding: 0.7rem 0.85rem;
+	border: 1px solid var(--hairline);
+	border-radius: 4px;
+	background: var(--panel);
+	text-decoration: none;
+}
+.tf-link-card:hover {
+	border-color: var(--signal);
+	background: var(--signal-wash);
+}
+
+/* ------------------------------------------------------------------
+   通用小组件
+   ------------------------------------------------------------------ */
+.eyebrow {
+	font-family: var(--font-mono);
+	font-size: 0.66rem;
+	letter-spacing: 0.06em;
+	color: var(--ink-faint);
+}
+
+.spec-line {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35rem 0.9rem;
+	font-family: var(--font-mono);
+	font-size: 0.68rem;
+	line-height: 1.7;
+	color: var(--ink-faint);
+}
+.spec-line b {
+	font-weight: 500;
+	color: var(--ink-soft);
+}
+
+.mono {
+	font-family: var(--font-mono);
+}
+
+/* 页面右下角全屏入口 */
+.present-trigger {
+	position: fixed;
+	right: 1.1rem;
+	bottom: 1.1rem;
+	z-index: 35;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	height: 2.15rem;
+	padding: 0 0.75rem;
+	border: 1px solid var(--hairline-strong);
+	border-radius: 4px;
+	background: color-mix(in oklab, var(--color-base-200) 88%, transparent);
+	backdrop-filter: blur(10px);
+	color: var(--ink-soft);
+	font-family: var(--font-mono);
+	font-size: 0.68rem;
+	box-shadow: 0 4px 18px rgb(0 0 0 / 0.18);
+}
+.present-trigger:hover {
+	border-color: var(--signal);
+	color: var(--signal);
+	background: var(--signal-wash);
+}
+.present-trigger kbd {
+	padding: 0 0.25rem;
+	border: 1px solid var(--hairline);
+	border-radius: 2px;
+	font-family: var(--font-mono);
+	font-size: 0.6rem;
+	color: var(--ink-faint);
+}
+@media (max-width: 1023px) {
+	.present-trigger {
+		bottom: calc(4.4rem + var(--tf-safe-area-bottom, 0px));
+		height: 2rem;
+		padding-inline: 0.55rem;
+	}
+	.present-trigger .present-label,
+	.present-trigger kbd {
+		display: none;
+	}
+}
+
+@media (max-width: 767px) {
+	.tf-content > .navbar {
+		gap: 0.5rem;
+		padding-inline: 0.8rem;
+	}
+	.tf-content > .navbar .flex-1 {
+		min-width: 0;
+		overflow: hidden;
+	}
+	.tf-content > .navbar .breadcrumbs {
+		min-width: 0;
+		overflow: hidden;
+	}
+	.tf-content > .navbar .breadcrumbs ul {
+		flex-wrap: nowrap;
+	}
+	.tf-content > .navbar .breadcrumbs li:first-child {
+		display: none;
+	}
+	.tf-content > .navbar .breadcrumbs li:last-child {
+		min-width: 0;
+		overflow: hidden;
+	}
+	.tf-content > .navbar .breadcrumbs li:last-child::before {
+		display: none;
+	}
+	.tf-content > .navbar .breadcrumbs li:last-child span {
+		display: block;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.tf-content > .navbar .tf-header-actions {
+		flex: none;
+	}
+	.tf-content > .navbar .btn {
+		padding-inline: 0.5rem;
+		font-size: 0.6rem;
+		white-space: nowrap;
+	}
+}
+
+/* 打印 */
+@media print {
+	.tf-sidebar,
+	.present-trigger,
+	.tf-content > .navbar,
+	.tf-content-nav {
+		display: none !important;
+	}
+	.tf-content {
+		overflow: visible !important;
+		height: auto !important;
+	}
+	.tf-app {
+		display: block !important;
+	}
+}
+
+/* 无障碍：尊重系统减弱动态偏好 */
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+	}
+}
+
+/* 章节列表隐藏后，模块行不再显示展开箭头，避免误导 */
+.tf-sidebar li > div > button > svg {
+	display: none;
+}
+
+/* Shiki 双主题令牌：代码块固定为暗色仪器屏，因此始终使用 dark 变量 */
+.tf-markdown pre.shiki span {
+	color: var(--shiki-dark, var(--code-ink));
+}
