@@ -4,6 +4,14 @@
 
 开发者印签：**刘昌元**
 
+## 直接打开（无需 npm / 无需服务器）
+
+**双击根目录的 [`ECU-BSW-全栈讲义.html`](ECU-BSW-全栈讲义.html)**，或把它拖进浏览器。
+
+全部 45 个模块、73 张 Mermaid 图示、代码高亮、搜索、学习进度、四套主题与全屏阅读均已内嵌在这个单文件里，不依赖 npm、Node、网络或本地服务器。
+
+修改讲义后如需重新生成：`npm run standalone`（仅开发时需要，依赖 Edge / Chrome 与 `playwright-core`）。
+
 ## 技术栈
 
 - SvelteKit 5 + TypeScript，`@sveltejs/adapter-static` 构建纯静态站点
